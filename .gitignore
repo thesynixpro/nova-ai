@@ -1,0 +1,43 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local SDK path (machine-specific)
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Keystores and signing material - never commit
+*.jks
+*.keystore
+*.p12
+key.properties
+signing.properties
+
+# Secrets - never commit
+*.env
+.env
+secrets.*
+api_keys.txt
+*.pem
+*.key
+
+# Build outputs
+*.apk
+*.aab
+*.zip
+!gradle-wrapper.zip
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
