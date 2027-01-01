@@ -184,7 +184,7 @@ class WorkspaceManager(
         val file = resolve(root, relPath) ?: throw AppError.File(message = "Not found: $relPath")
         if (!file.renameTo(newName)) throw AppError.File(message = "Rename failed: $relPath")
         (path.parent?.let { resolve(root, it) } ?: root)?.findFile(newName)?.toEntry(path.parent ?: "")
-            ?: FileEntry(relPath = (path.parent?.plus("/") ?: "") + newName, name = newName, isDirectory = file.isDirectory)
+            ?: FileEntry(relativePath = (path.parent?.plus("/") ?: "") + newName, name = newName, isDirectory = file.isDirectory)
     }
 
     suspend fun delete(uri: Uri, relPath: String): Boolean = withContext(dispatchers.io) {
