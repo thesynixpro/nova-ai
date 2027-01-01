@@ -258,7 +258,7 @@ class NovaAnalyzeManager(private val def: LanguageDef) : SimpleAnalyzeManager<Un
             when {
                 line[i] == '`' -> {
                     val end = line.indexOf('`', i + 1)
-                    if (end > 0) { add(i, end + 1, EditorColorScheme.STRING); i = end + 1 } else i++
+                    if (end > 0) { add(i, end + 1, EditorColorScheme.LITERAL); i = end + 1 } else i++
                 }
                 (line[i] == '*' || line[i] == '_') -> {
                     if (i + 1 < line.length && line[i + 1] == line[i]) {

@@ -27,7 +27,7 @@ class NovaLanguage(private val def: LanguageDef) : Language {
 
     override fun getAnalyzeManager(): AnalyzeManager = manager
 
-    override fun getInterruptionLevel(): Int = INTERRUPTION_LEVEL_SLIGHT
+    override fun getInterruptionLevel(): Int = Language.INTERRUPTION_LEVEL_SLIGHT
 
     override fun requireAutoComplete(
         content: ContentReference,
@@ -55,6 +55,8 @@ class NovaLanguage(private val def: LanguageDef) : Language {
             rangeToFormat: io.github.rosemoe.sora.text.TextRange,
             cursorRange: io.github.rosemoe.sora.text.TextRange,
         ) { }
+        override fun setReceiver(receiver: Formatter.FormatResultReceiver?) { }
+        override fun destroy() { }
     }
 }
 

@@ -10,9 +10,9 @@ import kotlinx.serialization.json.JsonObject
  * Registry of all agent tools. Also converts them into the OpenAI `tools`
  * payload used for function calling.
  */
-class AgentToolRegistry(json: Json = Json { ignoreUnknownKeys = true }) {
+class AgentToolRegistry {
 
-    private val tools: List<AgentTool> = FileTools(json).all
+    private val tools: List<AgentTool> = FileTools().all
 
     fun byName(name: String): AgentTool? = tools.firstOrNull { it.name == name }
 

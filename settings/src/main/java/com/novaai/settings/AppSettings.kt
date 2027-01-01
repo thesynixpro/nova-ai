@@ -77,7 +77,9 @@ class AppSettings(private val context: Context) {
         context.dataStore.data.map { it[KEY_ACTIVITY_LOG] ?: true }
 
     suspend fun setDefaultProviderId(id: Long?) =
-        context.dataStore.edit { it[KEY_DEFAULT_PROVIDER_ID] = id }
+        context.dataStore.edit {
+            if (id != null) it[KEY_DEFAULT_PROVIDER_ID] = id else it.remove(KEY_DEFAULT_PROVIDER_ID)
+        }
 
     suspend fun setReducedAnimations(v: Boolean) =
         context.dataStore.edit { it[KEY_REDUCED_ANIMATIONS] = v }
@@ -113,7 +115,9 @@ class AppSettings(private val context: Context) {
         context.dataStore.edit { it[KEY_TEMPERATURE] = v }
 
     suspend fun setMaxTokens(v: Int?) =
-        context.dataStore.edit { it[KEY_MAX_TOKENS] = v }
+        context.dataStore.edit {
+            if (v != null) it[KEY_MAX_TOKENS] = v else it.remove(KEY_MAX_TOKENS)
+        }
 
     suspend fun setTimeoutSeconds(v: Long) =
         context.dataStore.edit { it[KEY_TIMEOUT] = v }

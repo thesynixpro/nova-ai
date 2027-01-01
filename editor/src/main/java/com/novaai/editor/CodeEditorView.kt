@@ -33,7 +33,7 @@ class EditorController {
     fun canRedo(): Boolean = editor?.canRedo() == true
 
     fun setLanguage(fileName: String) {
-        editor?.setLanguage(LanguageRegistry.forFile(fileName))
+        editor?.setEditorLanguage(LanguageRegistry.forFile(fileName))
     }
 
     /** Replaces every occurrence; returns the number of replacements. */
@@ -106,7 +106,7 @@ fun CodeEditorView(
             holder.editor = editor
             controller.attach(editor)
             editor.setText(initialText)
-            editor.setLanguage(LanguageRegistry.forFile(fileName))
+            editor.setEditorLanguage(LanguageRegistry.forFile(fileName))
             editor.setTextSize(fontSize)
             editor.isWordwrap = wordWrap
             editor.isLineNumberEnabled = lineNumbers

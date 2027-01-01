@@ -21,7 +21,12 @@ interface AgentTool {
 }
 
 /** Lenient argument accessors for model-produced JSON. */
-class ToolArgs(private val json: Json, val raw: JsonObject) {
+class ToolArgs(val raw: JsonObject) {
+
+    companion object {
+        val json: Json = Json { ignoreUnknownKeys = true; isLenient = true }
+    }
+
     fun str(key: String): String? = (raw[key] as? JsonPrimitive)?.let { v ->
         if (v.isString) v.content else v.toString().trim('"')
     }

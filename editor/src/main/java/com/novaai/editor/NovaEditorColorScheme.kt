@@ -10,7 +10,6 @@ class NovaEditorColorScheme : SchemeDarcula() {
 
     override fun applyDefault() {
         super.applyDefault()
-        setColor(EditorColorScheme.BACKGROUND, 0xFF0E0E14.toInt())
         setColor(EditorColorScheme.WHOLE_BACKGROUND, 0xFF0B0B10.toInt())
         setColor(EditorColorScheme.TEXT_NORMAL, 0xFFE6E6EF.toInt())
         setColor(EditorColorScheme.KEYWORD, 0xFFB388FF.toInt())

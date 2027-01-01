@@ -10,14 +10,13 @@ import com.novaai.agenttools.ToolSchemas
 import com.novaai.core.model.WorkspacePath
 import com.novaai.core.util.AppError
 import com.novaai.workspace.WorkspaceManager
-import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 
 /**
  * The nine workspace tools. Every path goes through [WorkspacePath.require]
  * so traversal and absolute paths are rejected before touching the file system.
  */
-class FileTools(private val json: Json) {
+class FileTools {
 
     val all: List<AgentTool> = listOf(
         ListFiles, ReadFile, CreateFile, EditFile, DeleteFile, CreateDirectory, RenameFile, SearchFiles, SearchInFiles,
@@ -31,7 +30,7 @@ class FileTools(private val json: Json) {
         override val parameters = ToolSchemas.listFiles
 
         override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
-            val a = ToolArgs(json, args)
+            val a = ToolArgs(args)
             val rel = a.str("path").orEmpty()
             if (rel != "" && WorkspacePath.tryRequire(rel) == null) return ToolResult.Failure("Invalid path: $rel")
             return try {
@@ -59,7 +58,7 @@ class FileTools(private val json: Json) {
         override val parameters = ToolSchemas.readFile
 
         override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
-            val a = ToolArgs(json, args)
+            val a = ToolArgs(args)
             return try {
                 val rel = a.requireStr("path", name)
                 WorkspacePath.require(rel)
@@ -83,7 +82,7 @@ class FileTools(private val json: Json) {
         override val parameters = ToolSchemas.createFile
 
         override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
-            val a = ToolArgs(json, args)
+            val a = ToolArgs(args)
             return try {
                 val rel = a.requireStr("path", name)
                 WorkspacePath.require(rel)
@@ -104,7 +103,7 @@ class FileTools(private val json: Json) {
         override val parameters = ToolSchemas.editFile
 
         override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
-            val a = ToolArgs(json, args)
+            val a = ToolArgs(args)
             return try {
                 val rel = a.requireStr("path", name)
                 WorkspacePath.require(rel)
@@ -147,7 +146,7 @@ class FileTools(private val json: Json) {
         override val parameters = ToolSchemas.deleteFile
 
         override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
-            val a = ToolArgs(json, args)
+            val a = ToolArgs(args)
             return try {
                 val rel = a.requireStr("path", name)
                 WorkspacePath.require(rel)
@@ -180,7 +179,7 @@ class FileTools(private val json: Json) {
         override val parameters = ToolSchemas.createDirectory
 
         override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
-            val a = ToolArgs(json, args)
+            val a = ToolArgs(args)
             return try {
                 val rel = a.requireStr("path", name)
                 WorkspacePath.require(rel)
@@ -200,7 +199,7 @@ class FileTools(private val json: Json) {
         override val parameters = ToolSchemas.renameFile
 
         override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
-            val a = ToolArgs(json, args)
+            val a = ToolArgs(args)
             return try {
                 val rel = a.requireStr("path", name)
                 WorkspacePath.require(rel)
@@ -225,7 +224,7 @@ class FileTools(private val json: Json) {
         override val parameters = ToolSchemas.searchFiles
 
         override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
-            val a = ToolArgs(json, args)
+            val a = ToolArgs(args)
             return try {
                 val query = a.requireStr("query", name)
                 val max = a.int("max_results") ?: 50
@@ -246,7 +245,7 @@ class FileTools(private val json: Json) {
         override val parameters = ToolSchemas.searchInFiles
 
         override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
-            val a = ToolArgs(json, args)
+            val a = ToolArgs(args)
             return try {
                 val query = a.requireStr("query", name)
                 val max = a.int("max_results") ?: 30
